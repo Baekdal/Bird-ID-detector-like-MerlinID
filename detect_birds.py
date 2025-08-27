@@ -90,14 +90,13 @@ def audio_callback(indata, frames, time, status):
 # ───── Start stream ─────
 print("\n🔎 Starting Merlin-style real-time detection...\nPress Ctrl+C to stop.")
 
-with db.mariadb() as db:
-	try:
-		with sd.InputStream(callback=audio_callback,
-							channels=CHANNELS,
-							samplerate=SAMPLE_RATE,
-							blocksize=SAMPLE_RATE * CHUNK_SECONDS):
-			while True:
-				sd.sleep(5000)
 
-	except KeyboardInterrupt:
-		print("\n🛑 Stopped by user.")
+try:
+	with sd.InputStream(callback=audio_callback,
+						channels=CHANNELS,
+						samplerate=SAMPLE_RATE,
+						blocksize=SAMPLE_RATE * CHUNK_SECONDS):
+		while True:
+			sd.sleep(5000)
+			
+except KeyboardInterrupt:		print("\n🛑 Stopped by user.")
